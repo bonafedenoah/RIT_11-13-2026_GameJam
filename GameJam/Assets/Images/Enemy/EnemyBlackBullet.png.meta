@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 8d74c436808e6074dab27575c931559a
+guid: e9a027132dd4ee84884d1af3a2499968
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1946529539969087783
-    second: Plane-removebg-preview_0
+      213: -8183859016114565610
+    second: EnemyBlackBullet_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -97,6 +97,19 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
     buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -126,13 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Plane-removebg-preview_0
+      name: EnemyBlackBullet_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
+        y: 20
         width: 153
-        height: 122
+        height: 85
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9d6865152b98cf4e0800000000000000
-      internalID: -1946529539969087783
+      spriteID: 61e0d94b5971d6e80800000000000000
+      internalID: -8183859016114565610
       vertices: []
       indices: 
       edges: []
@@ -161,7 +174,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Plane-removebg-preview_0: -1946529539969087783
+      EnemyBlackBullet_0: -8183859016114565610
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -9,6 +9,9 @@ TagManager:
   - PlayerBullet
   - EnemyBullet
   - Enemy
+  - ScoreManager
+  - BuildingManager
+  - KillBox
   layers:
   - Default
   - TransparentFX

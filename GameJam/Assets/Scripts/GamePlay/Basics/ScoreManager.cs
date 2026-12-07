@@ -1,12 +1,15 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class ScoreManager : MonoBehaviour
 {
     public static ScoreManager Instance { get; private set; }
 
-    [SerializeField] private int playerScore = 0;
+    private int playerScore;
+    private float scoreMultiplier;
+
     [SerializeField] GameObject player;
 
     [Header("UI Text References")]
@@ -20,11 +23,16 @@ public class ScoreManager : MonoBehaviour
     [Header("Victory Sound")]
     AudioManager audioManager;
 
+    private BuildingSpawner buildingSpawner;
+    private SpriteThemeManager spriteThemeManager;
+
     private bool isGameOver = false;
 
     private void Awake()
     {
         audioManager = GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
+        buildingSpawner = GameObject.FindGameObjectWithTag("BuildingManager").GetComponent<BuildingSpawner>();
+        spriteThemeManager = GameObject.FindGameObjectWithTag("BuildingManager").GetComponent<SpriteThemeManager>();
 
         if (Instance == null)
         {
@@ -38,7 +46,7 @@ public class ScoreManager : MonoBehaviour
 
     private void Start()
     {
-        UpdateScoreUI();
+        playerScore = 0;
 
         if (gameOverPanel != null)
         {
@@ -48,13 +56,15 @@ public class ScoreManager : MonoBehaviour
 
     private void Update()
     {
-        if (isGameOver && Input.GetKeyDown(KeyCode.Space))
+        UpdatePlayerScore();
+
+        if (isGameOver && Keyboard.current.spaceKey.isPressed)
         {
             RestartGame();
         }
     }
 
-    public void AddPlayer1Score()
+    public void UpdatePlayerScore()
     {
         if (isGameOver)
         {
@@ -69,7 +79,7 @@ public class ScoreManager : MonoBehaviour
     {
         if (playerScoreText != null)
         {
-            playerScoreText.text = "Score: "+playerScore.ToString();
+            playerScoreText.text = "Score: " + playerScore;
             playerHealthText.text = "Health: "+player.GetComponent<PlayerController>().Health.ToString();
         }
     }
@@ -78,19 +88,23 @@ public class ScoreManager : MonoBehaviour
     {
         if(player.GetComponent<PlayerController>().Health <= 0)
         {
-            TriggerGameOver("You Lose!");
+            TriggerGameOver("You Lose!\n" +
+                            "\nYou Scored " + playerScore + " Points!");
         }   
+        else if(buildingSpawner.CurrentBuildings<=0)
+        {
+            TriggerGameOver("You Lose!\n" +
+                            "\nYou Scored " + playerScore + " Points!");
+        }
     }
 
-    private void TriggerGameOver(string winnerMessage)
+    private void TriggerGameOver(string LosingMessage)
     {
         isGameOver = true;
 
-        audioManager.PlaySFX(audioManager.victory);
-
         if (winnerText != null)
         {
-            winnerText.text = winnerMessage;
+            winnerText.text = LosingMessage;
         }
 
         if (gameOverPanel != null)
@@ -105,5 +119,23 @@ public class ScoreManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void AddPlayerScore(int points)
+    {
+        GetScoreMultiplier();
+        playerScore += (int)(points * scoreMultiplier);
+    }
+
+    private void GetScoreMultiplier()
+    {
+        if (!spriteThemeManager.IsAlternateTheme)
+        {
+            scoreMultiplier = 1.5f;
+        }
+        else
+        {
+            scoreMultiplier = 1.0f;
+        }
     }
 }
